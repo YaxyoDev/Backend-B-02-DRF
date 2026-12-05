@@ -19,6 +19,13 @@ DEBUG = bool(os.getenv("DEBUG"))
 
 ALLOWED_HOSTS = ["backend-b02.up.railway.app"]
 
+CORS_ALLOWED_ORIGINS = [
+    "https://backend-b02.up.railway.app",
+]
+
+# Agar cookie yoki Authorization header bilan credential yuborilsa:
+CORS_ALLOW_CREDENTIALS = True
+
 REST_FRAMEWORK = {
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
     # 'DEFAULT_RENDERER_CLASSES': [
@@ -44,6 +51,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'drf_spectacular',
+    'corsheaders',
 
     'mysite',
     'ombor'
@@ -51,6 +59,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    "corsheaders.middleware.CorsMiddleware",
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
