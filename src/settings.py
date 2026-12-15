@@ -15,9 +15,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.getenv("SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.getenv("DEBUG", "False").lower() in ("1", "true", "yes")
+# DEBUG = os.getenv("DEBUG", "False").lower() in ("1", "true", "yes")
+DEBUG = True
 
-ALLOWED_HOSTS = ["backend-b02.up.railway.app"]
+ALLOWED_HOSTS = ["backend-b02.up.railway.app", '127.0.0.1']
 
 CORS_ALLOWED_ORIGINS = [
     "https://backend-b02.up.railway.app",
@@ -32,9 +33,9 @@ CORS_ALLOW_CREDENTIALS = True
 
 REST_FRAMEWORK = {
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
-    'DEFAULT_RENDERER_CLASSES': [
-        'rest_framework.renderers.JSONRenderer'
-    ]
+    # 'DEFAULT_RENDERER_CLASSES': [
+    #     'rest_framework.renderers.JSONRenderer'
+    # ]
 }
 
 SPECTACULAR_SETTINGS = {
